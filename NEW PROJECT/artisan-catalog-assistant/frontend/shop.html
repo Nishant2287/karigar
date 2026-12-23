@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f4ef">
+  <title>Discover handmade — Karigar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/commerce.css"><script src="/shop.js" defer></script>
+</head>
+<body>
+  <div class="app-shell shop-shell">
+    <header class="topbar">
+      <a class="brand" href="/shop.html" aria-label="Karigar marketplace home"><span class="brand-mark" aria-hidden="true">क</span><span><strong>karigar</strong><small>ARTISAN MARKETPLACE</small></span></a>
+      <nav class="shop-nav" aria-label="Main navigation"><a class="nav-active" href="/shop.html">Discover</a><a href="/#studio">For artisans</a><a id="orders-anchor" href="#buyer-orders" hidden>My orders <span id="buyer-order-count">0</span></a><a class="account-link" id="shop-account" href="/account.html">Sign in</a></nav>
+    </header>
+    <main class="shop-main">
+      <section class="shop-hero">
+        <div><p class="eyebrow">CRAFTED BY HAND · FOUND WITH HEART</p><h1>Find the piece<br><em>that feels like you.</em></h1><p>Thoughtful work from independent makers. Every piece has its own story.</p><a class="hero-cta" href="#marketplace-grid">Explore the collection <span aria-hidden="true">↓</span></a></div>
+        <div class="shop-hero-art" aria-hidden="true"><span class="shop-sun"></span><span class="shop-vase"></span><span class="shop-flower flower-a"></span><span class="shop-flower flower-b"></span><span class="shop-flower flower-c"></span><span class="shop-cloth"></span><span class="shop-sparkle sparkle-a">✦</span><span class="shop-sparkle sparkle-b">✧</span></div>
+      </section>
+      <section class="marketplace-section" id="marketplace-grid">
+        <div class="market-heading"><div><span class="step-label">THE MAKERS’ COLLECTION</span><h2>Objects with a story</h2><p id="market-summary">A growing collection from independent artisans.</p></div><div class="market-controls"><label class="search-box"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Search the collection" aria-label="Search products"></label><select id="category-filter" aria-label="Filter by category"><option value="all">All crafts</option></select></div></div>
+        <div class="market-grid" id="market-products"><div class="market-loading">Gathering the collection…</div></div>
+        <div class="market-empty" id="market-empty" hidden><span aria-hidden="true">✧</span><h3>No products yet</h3><p>When artisans publish their first products, you’ll find them here.</p><a class="outline-button" href="/account.html?role=artisan">Create an artisan account</a></div>
+      </section>
+      <section class="buyer-orders panel" id="buyer-orders" hidden><div class="catalog-heading"><div><span class="step-label">YOUR BUYER DESK</span><h2>My demo orders <span class="count-pill" id="buyer-order-count-panel">0</span></h2></div></div><div class="orders-list" id="buyer-orders-list"></div></section>
+      <section class="maker-invite"><div class="invite-mark" aria-hidden="true">क</div><div><span class="step-label">ARE YOU A MAKER?</span><h2>Your craft deserves to be found.</h2><p>Create a product listing and let more people discover the work behind it.</p></div><a class="primary-button" href="/account.html?role=artisan"><span>Open your maker space</span><b aria-hidden="true">↗</b></a></section>
+    </main>
+    <footer><span>Karigar Marketplace</span><span>Every purchase begins with a maker.</span></footer>
+  </div>
+
+  <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+    <form class="checkout-card" id="checkout-form">
+      <div class="dialog-heading"><div><span class="step-label">A LITTLE SOMETHING FOR YOU</span><h2 id="checkout-title">Complete demo order</h2></div><button class="dialog-close" id="close-checkout" type="button" aria-label="Close checkout">×</button></div>
+      <div class="checkout-product" id="checkout-product"></div>
+      <label>Quantity<select id="order-quantity"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+      <div class="checkout-grid"><label>Name<input id="shipping-name" autocomplete="name" required></label><label>Billing email<input id="billing-email" type="email" autocomplete="email" required></label></div>
+      <label>Phone number<input id="buyer-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="For delivery updates" required></label>
+      <label>Shipping address<input id="shipping-address" autocomplete="street-address" maxlength="300" placeholder="House, street, and area" required></label>
+      <div class="checkout-grid"><label>City<input id="shipping-city" autocomplete="address-level2" maxlength="100" required></label><label>Postal code<input id="shipping-postal" autocomplete="postal-code" maxlength="20" required></label></div>
+      <fieldset class="payment-options"><legend>Demo payment option</legend><label><input type="radio" name="payment_method" value="Demo UPI (simulated)" checked><span><strong>UPI checkout</strong><small>Simulated only — no payment will be taken.</small></span></label><label><input type="radio" name="payment_method" value="Pay on delivery (demo)"><span><strong>Pay on delivery</strong><small>Demo order only — no delivery is arranged.</small></span></label></fieldset>
+      <div class="checkout-total"><span>Order total</span><strong id="checkout-total">₹0</strong></div>
+      <p class="demo-disclaimer">This is a hackathon demo. Do not enter real payment credentials. No money will be charged.</p>
+      <p class="checkout-error" id="checkout-error" role="status" aria-live="polite"></p>
+      <button class="primary-button account-submit" id="place-order" type="submit"><span>Place demo order</span><b aria-hidden="true">↗</b></button>
+    </form>
+  </dialog>
+
+  <dialog class="receipt-dialog" id="receipt-dialog" aria-labelledby="receipt-title">
+    <section class="receipt-card">
+      <div class="receipt-top"><span class="brand-mark" aria-hidden="true">क</span><span>DEMO BILLING RECEIPT</span></div>
+      <p class="step-label">KARIGAR MARKETPLACE · HACKATHON DEMO</p><h2 id="receipt-title">Thank you for supporting a maker.</h2>
+      <p class="receipt-notice">Demo order received. No payment was processed and no delivery is arranged.</p>
+      <div class="receipt-details" id="receipt-details"></div>
+      <div class="receipt-buttons"><button class="outline-button" id="print-receipt" type="button">Print receipt</button><button class="primary-button" id="close-receipt" type="button"><span>Back to marketplace</span><b aria-hidden="true">↗</b></button></div>
+    </section>
+  </dialog>
+</body>
+</html>

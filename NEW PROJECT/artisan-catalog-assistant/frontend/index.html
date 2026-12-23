@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Karigar — Artisan Catalog Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/commerce.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Karigar home">
+        <span class="brand-mark" aria-hidden="true">क</span>
+        <span><strong>karigar</strong><small>ARTISAN MARKETPLACE</small></span>
+      </a>
+      <div class="topbar-right">
+        <a class="top-link" href="/shop.html">Buyer marketplace <span aria-hidden="true">↗</span></a>
+        <span class="local-badge" id="session-label"><i></i> Artisan studio</span>
+        <button class="account-link profile-toggle" id="profile-toggle" type="button" hidden>Artisan details</button>
+        <a class="account-link" id="account-link" href="/account.html">Sign in</a>
+      </div>
+    </header>
+
+    <main id="studio">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">YOUR WORK, BEAUTIFULLY PRESENTED</p>
+          <h1>Make every craft<br><em>ready to be discovered.</em></h1>
+          <p class="welcome-copy">Create a polished product listing and publish your handmade work to the buyer marketplace.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <span class="art-sun"></span><span class="art-leaf leaf-one"></span><span class="art-leaf leaf-two"></span>
+          <span class="art-vase"><i></i></span><span class="art-stem"></span>
+        </div>
+      </section>
+
+      <section class="account-gate" id="account-gate" hidden>
+        <div class="gate-symbol" aria-hidden="true">क</div>
+        <div><span class="step-label">YOUR MAKER SPACE</span><h2>Create your artisan account</h2><p>Sign in to add products to your public catalog and manage orders from buyers.</p></div>
+        <a class="primary-button" href="/account.html?role=artisan"><span>Create artisan account</span><b aria-hidden="true">↗</b></a>
+      </section>
+
+      <section class="account-gate" id="buyer-gate" hidden>
+        <div class="gate-symbol" aria-hidden="true">✧</div>
+        <div><span class="step-label">BUYER ACCOUNT</span><h2>Your place is in the marketplace</h2><p>Browse handmade products and manage your demo orders from the buyer side.</p></div>
+        <a class="primary-button" href="/shop.html"><span>Browse the marketplace</span><b aria-hidden="true">↗</b></a>
+      </section>
+
+      <section class="panel profile-panel" id="profile-panel" hidden aria-labelledby="profile-title">
+        <div class="catalog-heading profile-heading">
+          <div><span class="step-label">YOUR ACCOUNT</span><h2 id="profile-title">Artisan details</h2><p>Keep your maker and workshop information up to date.</p></div>
+          <button class="outline-button" id="profile-close" type="button">Close</button>
+        </div>
+        <form id="artisan-profile-form">
+          <div class="profile-grid">
+            <label>Your name<input id="profile-name" maxlength="100" autocomplete="name" required></label>
+            <label>Workshop or business name<input id="profile-business-name" maxlength="100" autocomplete="organization" placeholder="Name buyers will recognize"></label>
+            <label>City or region<input id="profile-location" maxlength="100" autocomplete="address-level2" placeholder="e.g. Jaipur, Rajasthan"></label>
+            <label>Contact phone <span class="optional">OPTIONAL</span><input id="profile-phone" maxlength="40" type="tel" autocomplete="tel" placeholder="Your phone number"></label>
+          </div>
+          <label class="profile-bio-label">About your craft<textarea id="profile-bio" rows="3" maxlength="600" placeholder="Tell people about your craft, materials, and workshop."></textarea></label>
+          <p class="helper-text">Your account email: <strong id="profile-email"></strong></p>
+          <div class="profile-footer"><p id="profile-status" role="status" aria-live="polite"></p><button class="primary-button" id="save-profile" type="submit"><span>Save artisan details</span><b aria-hidden="true">↗</b></button></div>
+        </form>
+      </section>
+
+      <div class="workspace-grid" id="workspace-grid" hidden>
+        <section class="panel create-panel" aria-labelledby="create-title">
+          <div class="panel-heading">
+            <div><span class="step-label">01 / CREATE</span><h2 id="create-title">Add a product</h2></div>
+            <span class="sparkle" aria-hidden="true">✳</span>
+          </div>
+          <form id="product-form">
+            <fieldset class="form-section">
+              <legend><span class="legend-number">1</span> Product photo</legend>
+              <div class="upload-box" id="upload-box">
+                <input id="image-input" type="file" accept="image/*" hidden>
+                <div class="upload-empty" id="upload-empty">
+                  <span class="upload-icon" aria-hidden="true">↥</span>
+                  <strong>Drop a product photo here</strong>
+                  <span>or <button class="text-button" id="choose-image" type="button">browse files</button></span>
+                  <small>JPG, PNG or WebP · up to 8 MB</small>
+                </div>
+                <img class="photo-preview" id="photo-preview" alt="Selected product preview" hidden>
+                <div class="photo-actions" id="photo-actions" hidden>
+                  <button class="small-button" id="enhance-photo" type="button">✦ Improve lighting</button>
+                  <button class="small-button quiet-button" id="remove-photo" type="button">Remove</button>
+                </div>
+              </div>
+              <p class="helper-text">Photo adjustments happen in your browser before saving.</p>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend><span class="legend-number">2</span> Tell us about it</legend>
+              <div class="form-grid two-col">
+                <label>Product name <span class="required">*</span><input name="name" id="name" maxlength="100" placeholder="e.g. Indigo block-print scarf" required></label>
+                <label>Craft category<select name="category" id="category"><option>Textiles &amp; weaving</option><option>Pottery &amp; ceramics</option><option>Woodwork</option><option>Jewellery</option><option>Metal craft</option><option>Painting &amp; art</option><option>Home decor</option><option>Other craft</option></select></label>
+              </div>
+              <div class="form-grid two-col">
+                <label>Artisan or group name<input name="artisan" id="artisan" maxlength="100" placeholder="Name shown to buyers"></label>
+                <label>Material<input name="material" id="material" maxlength="120" placeholder="e.g. Handspun cotton"></label>
+              </div>
+              <div class="form-grid two-col">
+                <label>Crafting technique<input name="technique" id="technique" maxlength="120" placeholder="e.g. Hand block printing"></label>
+                <label>Best used for<input name="intended_use" id="intended-use" maxlength="120" placeholder="e.g. Everyday wear or gifting"></label>
+              </div>
+              <label class="voice-label">Your description
+                <span class="voice-controls"><select id="voice-language" aria-label="Voice input language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option></select><button class="voice-button" id="voice-button" type="button" aria-pressed="false"><span aria-hidden="true">●</span> Speak</button></span>
+                <textarea id="details" name="details" rows="3" maxlength="1200" placeholder="What makes this piece special? You can type or use voice input."></textarea>
+              </label>
+              <p class="helper-text" id="voice-help">Voice input uses your browser's speech recognition when available.</p>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <div class="legend-row"><legend><span class="legend-number">3</span> Listing description</legend><button class="outline-button" id="generate-copy" type="button">✦ Draft descriptions</button></div>
+              <label>English<textarea id="description-en" name="description_en" rows="3" maxlength="1800" placeholder="Your editable English listing will appear here."></textarea></label>
+              <label>हिन्दी<textarea id="description-hi" name="description_hi" rows="3" maxlength="1800" placeholder="आपका संपादन योग्य हिन्दी विवरण यहाँ आएगा।"></textarea></label>
+              <p class="helper-text">Drafts are created from the details above. Please review them before sharing.</p>
+            </fieldset>
+
+            <fieldset class="form-section pricing-section">
+              <legend><span class="legend-number">4</span> Set your price</legend>
+              <label class="selling-price">Your selling price (₹)<input id="listing-price" inputmode="decimal" type="number" min="1" step="0.01" placeholder="Set the price buyers will see"><small>Required for buyers to place a demo order.</small></label>
+              <div class="estimate-row estimate-use"><span>Cost-based idea <strong id="price-estimate">Add costs to estimate</strong></span><button class="text-button" id="use-estimate" type="button">Use as selling price</button></div>
+              <p class="section-copy">You choose the final selling price. The estimate below only uses costs you enter; it is not a live market price.</p>
+              <div class="form-grid three-col">
+                <label>Materials (₹)<input id="material-cost" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0"></label>
+                <label>Work / labor (₹)<input id="labor-cost" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0"></label>
+                <label>Your margin (%)<input id="margin" inputmode="decimal" type="number" min="0" max="500" step="1" value="20"></label>
+              </div>
+            </fieldset>
+
+            <div class="form-footer"><p id="form-status" role="status" aria-live="polite"></p><button class="primary-button" id="save-product" type="submit"><span>Publish product</span><b aria-hidden="true">↗</b></button></div>
+          </form>
+        </section>
+
+        <aside class="catalog-column">
+          <section class="panel catalog-panel" aria-labelledby="catalog-title">
+            <div class="catalog-heading">
+              <div><span class="step-label">02 / YOUR COLLECTION</span><h2 id="catalog-title">Product catalog <span class="count-pill" id="product-count">0</span></h2></div>
+              <span class="catalog-icon" aria-hidden="true">▤</span>
+            </div>
+            <div id="catalog-list" class="catalog-list"><div class="empty-catalog"><span aria-hidden="true">✧</span><strong>Your catalog starts here</strong><p>Save your first product listing and it will appear in this collection.</p></div></div>
+          </section>
+          <section class="tip-card"><span class="tip-icon" aria-hidden="true">✳</span><div><strong>A little story goes a long way</strong><p>Share the material, technique, and care behind your work. Buyers can better understand what makes each piece special.</p></div></section>
+          <p class="privacy-note"><span aria-hidden="true">◉</span> Your catalog and photos are stored locally on this computer in this prototype.</p>
+        </aside>
+      </div>
+
+      <section class="panel orders-panel" id="orders-panel" hidden aria-labelledby="orders-title">
+        <div class="catalog-heading"><div><span class="step-label">03 / SELLER DESK</span><h2 id="orders-title">Buyer orders <span class="count-pill" id="order-count">0</span></h2></div><span class="catalog-icon" aria-hidden="true">▤</span></div>
+        <div id="orders-list" class="orders-list"></div>
+      </section>
+      <aside class="order-toast" id="order-toast" role="status" aria-live="polite" hidden>
+        <span class="order-toast-mark" aria-hidden="true">✦</span>
+        <div class="order-toast-copy"><strong>New order received</strong><p id="order-toast-message"></p></div>
+        <a href="#orders-panel" id="view-new-order">View order ↗</a>
+        <button type="button" id="dismiss-order-toast" aria-label="Dismiss order notification">×</button>
+      </aside>
+    </main>
+    <footer><span>Karigar Studio</span><span>Made for makers, one listing at a time.</span></footer>
+  </div>
+</body>
+</html>

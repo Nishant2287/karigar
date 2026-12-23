@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f4ef">
+  <title>Account — Karigar Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/commerce.css"><script src="/account.js" defer></script>
+</head>
+<body>
+  <div class="app-shell account-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Karigar artisan studio"><span class="brand-mark" aria-hidden="true">क</span><span><strong>karigar</strong><small>ARTISAN MARKETPLACE</small></span></a>
+      <div class="topbar-right"><a class="top-link" href="/shop.html">Explore marketplace <span aria-hidden="true">↗</span></a></div>
+    </header>
+    <main class="account-main">
+      <section class="account-visual">
+        <p class="eyebrow">A MARKETPLACE THAT HONORS THE MAKER</p>
+        <h1>Good things<br><em>are made by hand.</em></h1>
+        <p>Create a maker space for your craft, or find something special made by someone who cares about every detail.</p>
+        <div class="account-stamp" aria-hidden="true"><span>HANDMADE<br>WITH HEART</span><b>✳</b></div>
+      </section>
+      <section class="account-card panel" aria-labelledby="account-title">
+        <div class="account-card-heading"><span class="step-label" id="account-mode-label">JOIN THE COMMUNITY</span><h2 id="account-title">Create your account</h2><p id="account-subtitle">Choose how you’d like to take part.</p></div>
+        <p class="checkout-account-notice" id="checkout-account-notice" hidden></p>
+        <div class="account-switch" role="tablist" aria-label="Account action"><button type="button" class="switch-button active" id="register-tab" role="tab" aria-selected="true">Create account</button><button type="button" class="switch-button" id="login-tab" role="tab" aria-selected="false">Sign in</button></div>
+        <form id="account-form">
+          <div id="register-fields">
+            <fieldset class="role-picker"><legend>I’m joining as</legend><label class="role-option selected"><input type="radio" name="role" value="artisan" checked><span class="role-icon" aria-hidden="true">✦</span><span><strong>Artisan</strong><small>Share my work and manage orders</small></span></label><label class="role-option"><input type="radio" name="role" value="buyer"><span class="role-icon buyer-icon" aria-hidden="true">◈</span><span><strong>Buyer</strong><small>Discover and order handmade goods</small></span></label></fieldset>
+            <label>Your name<input id="account-name" autocomplete="name" maxlength="100" placeholder="How should we greet you?"></label>
+            <label id="business-field">Business or craft group name <span class="optional">OPTIONAL</span><input id="business-name" autocomplete="organization" maxlength="100" placeholder="The name buyers will see"></label>
+          </div>
+          <label>Email address<input id="account-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+          <label>Password<input id="account-password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required><small class="field-hint" id="password-hint">Use at least 8 characters.</small></label>
+          <a class="forgot-password-link" id="forgot-password-link" href="/password-recovery.html" hidden>Forgot your password?</a>
+          <p class="account-error" id="account-error" role="status" aria-live="polite"></p>
+          <button class="primary-button account-submit" id="account-submit" type="submit"><span>Create account</span><b aria-hidden="true">↗</b></button>
+        </form>
+        <p class="account-local-note"><span aria-hidden="true">◉</span> Hackathon demo accounts are stored locally on this computer.</p>
+      </section>
+    </main>
+    <footer><span>Karigar Marketplace</span><span>Made for makers, one listing at a time.</span></footer>
+  </div>
+</body>
+</html>
